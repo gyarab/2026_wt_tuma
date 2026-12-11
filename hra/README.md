@@ -46,4 +46,4 @@ Obrázky jsou ve složce [img/](img/).
 - Vlastní fotografie
 - Bootstrap 6 – https://getbootstrap.com/
 - Školní šablona
-- ChatGPT – pomoc s návrhem projektu a základní strukturou HTML.
+- ChatGPT – pomoc s návrhem projektu a wireframu.
