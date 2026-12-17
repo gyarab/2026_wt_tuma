@@ -21,8 +21,55 @@
 
         .gallery-img {
             width: 100%;
-            aspect-ratio: 1;
+            height: 250px;
             object-fit: cover;
+            display: block;
+            cursor: pointer;
+        }
+
+        /* Styl pro tlačítko oblíbených v rohu fotky */
+        .fav-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(255, 255, 255, 0.8);
+            border: none;
+            border-radius: 50%;
+            width: 35px;
+            height: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .fav-btn:hover {
+            background: white;
+        }
+
+        .fav-btn.active {
+            background: #ff4757;
+            color: white;
+        }
+
+        #lightbox {
+            border: none;
+            padding: 0;
+            background: transparent;
+            max-width: 90vw;
+            max-height: 90vh;
+        }
+
+        #lightbox::backdrop {
+            background: rgba(0, 0, 0, 0.85);
+        }
+
+        #lightboxImg {
+            max-width: 90vw;
+            max-height: 90vh;
+            display: block;
+            border-radius: 6px;
         }
     </style>
 </head>
@@ -32,7 +79,7 @@
     <nav class="navbar md:navbar-expand sticky-top border-bottom py-3">
         <div class="container px-4">
 
-            <a class="navbar-brand" href="#domu">Portfolio</a>
+            <a class="navbar-brand" href="#portfolio">Portfolio</a>
 
             <button class="btn-icon navbar-toggler" type="button" data-bs-toggle="drawer" data-bs-target="#menu"
                 data-bs-auto-close="true">
@@ -47,10 +94,7 @@
 
                 <div class="drawer-body">
                     <div class="navbar-nav">
-                        <a class="nav-link" href="#domu">Domů</a>
-                        <a class="nav-link" href="#portfolio">Portfolio</a>
                         <a class="nav-link" href="Omne.html">O mně</a>
-                        <a class="nav-link" href="#Kontakt">Kontakt</a>
                     </div>
                 </div>
             </dialog>
@@ -61,17 +105,14 @@
     <div class="container px-4">
 
         <section id="domu" class="row align-items-center py-5 g-4">
-
             <div class="col-12 lg:col-6">
                 <h1>Photography Portfolio</h1>
                 <p>Výběr mých fotografií.</p>
                 <a href="#portfolio" class="btn btn-dark">Portfolio</a>
             </div>
-
             <div class="col-12 lg:col-6">
                 <img src="img/hero.jpg" class="img-fluid" alt="Úvodní fotografie">
             </div>
-
         </section>
 
         <section id="portfolio" class="py-5">
@@ -79,33 +120,44 @@
             <h2>Portfolio</h2>
 
             <div class="d-flex flex-wrap gap-2 my-4">
-                <button class="btn">Vše</button>
-                <button class="btn">Street</button>
-                <button class="btn">Příroda</button>
-                <button class="btn">Architektura</button>
+                <button class="btn btn-dark filter-btn" data-filter="vse">Vše</button>
+                <button class="btn filter-btn" data-filter="street">Street</button>
+                <button class="btn filter-btn" data-filter="priroda">Příroda</button>
+                <button class="btn filter-btn" data-filter="architektura">Architektura</button>
+                <button class="btn filter-btn" data-filter="portrét">Portrét</button>
             </div>
 
             <div class="d-flex justify-content-between align-items-center mb-4">
-                <p class="mb-0">Oblíbené: 0</p>
-                <button class="btn">Reset</button>
+                <p class="mb-0">Oblíbené: <span id="fav-count">0</span></p>
+                <button id="reset-btn" class="btn btn-outline-secondary btn-sm">Reset</button>
             </div>
 
-            <div id="galerie" class="row row-cols-2 md:row-cols-3 lg:row-cols-4 g-3">
+        
+            <div id="galerie" class="row row-cols-2 md:row-cols-3 lg:row-cols-4 g-2">
 
-                <div class="col">
+                <div class="col gallery-item position-relative" data-id="1" data-kategorie="street">
                     <img src="img/foto1.jpg" class="gallery-img" alt="Fotografie 1">
+                    <button class="fav-btn" title="Přidat do oblíbených">❤️</button>
                 </div>
 
-                <div class="col">
+                <div class="col gallery-item position-relative" data-id="2" data-kategorie="priroda">
                     <img src="img/foto2.jpg" class="gallery-img" alt="Fotografie 2">
+                    <button class="fav-btn" title="Přidat do oblíbených">❤️</button>
                 </div>
 
-                <div class="col">
+                <div class="col gallery-item position-relative" data-id="3" data-kategorie="architektura">
                     <img src="img/foto3.jpg" class="gallery-img" alt="Fotografie 3">
+                    <button class="fav-btn" title="Přidat do oblíbených">❤️</button>
                 </div>
 
-                <div class="col">
+                <div class="col gallery-item position-relative" data-id="4" data-kategorie="street">
                     <img src="img/foto4.jpg" class="gallery-img" alt="Fotografie 4">
+                    <button class="fav-btn" title="Přidat do oblíbených">❤️</button>
+                </div>
+
+                <div class="col gallery-item position-relative" data-id="5" data-kategorie="portrét">
+                    <img src="img/foto5.jpg" class="gallery-img" alt="Fotografie 5">
+                    <button class="fav-btn" title="Přidat do oblíbených">❤️</button>
                 </div>
 
             </div>
@@ -124,17 +176,118 @@
 
     </div>
 
-    <footer id="kontakt" class="container px-4 py-4 mt-5 border-top">
+    <dialog id="lightbox">
+        <img src="" id="lightboxImg" alt="Zvětšená fotografie">
+    </dialog>
 
+    <footer id="kontakt" class="container px-4 py-4 mt-5 border-top">
         <div class="d-flex flex-column md:flex-row justify-content-between align-items-center gap-3">
             <p class="mb-0">© 2026 Photography Portfolio</p>
             <a href="#domu">Zpět nahoru</a>
         </div>
-
     </footer>
 
     <script type="module"
         src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // --- 1. FILTRMOVÁNÍ FOTEK ---
+        const tlacitka = document.querySelectorAll('.filter-btn');
+        const fotky = document.querySelectorAll('.gallery-item');
+
+        tlacitka.forEach(tlacitko => {
+            tlacitko.addEventListener('click', () => {
+                tlacitka.forEach(btn => btn.classList.remove('btn-dark'));
+                tlacitko.classList.add('btn-dark');
+
+                const vybranyFiltr = tlacitko.getAttribute('data-filter');
+
+                fotky.forEach(fotka => {
+                    const kategorieFotky = fotka.getAttribute('data-kategorie');
+                    if (vybranyFiltr === 'vse' || vybranyFiltr === kategorieFotky) {
+                        fotka.style.display = 'block';
+                    } else {
+                        fotka.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // --- 2. LIGHTBOX (Zvětšování fotek) ---
+        const obrazky = document.querySelectorAll('.gallery-img');
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightboxImg');
+
+        obrazky.forEach(obrazek => {
+            obrazek.addEventListener('click', () => {
+                lightboxImg.src = obrazek.src;
+                lightboxImg.alt = obrazek.alt;
+                lightbox.showModal();
+            });
+        });
+
+        lightbox.addEventListener('click', () => {
+            lightbox.close();
+        });
+
+        //3. OBLÍBENÉ
+        const favButtons = document.querySelectorAll('.fav-btn');
+        const favCountSpan = document.getElementById('fav-count');
+        const resetBtn = document.getElementById('reset-btn');
+
+       
+        let oblibene = JSON.parse(localStorage.getItem('oblibeneFotky')) || [];
+
+        
+        function aktualizujStav() {
+            let pocet = oblibene.length;
+            favCountSpan.textContent = pocet;
+
+            
+            fotky.forEach(fotka => {
+                const id = fotka.getAttribute('data-id');
+                const btn = fotka.querySelector('.fav-btn');
+
+                if (oblibene.includes(id)) {
+                    btn.classList.add('active');
+                } else {
+                    btn.classList.remove('active');
+                }
+            });
+
+            localStorage.setItem('oblibeneFotky', JSON.stringify(oblibene));
+        }
+
+        // Kliknutí na srdíčko u fotky
+        fotky.forEach(fotka => {
+            const id = fotka.getAttribute('data-id');
+            const btn = fotka.querySelector('.fav-btn');
+
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation(); // Zabrání spuštění lightboxu, pokud by překážel
+
+                if (oblibene.includes(id)) {
+                    // Pokud už je v oblíbených, odstraníme ho
+                    oblibene = oblibene.filter(item => item !== id);
+                } else {
+                    // Jinak ho přidáme
+                    oblibene.push(id);
+                }
+
+                aktualizujStav();
+            });
+        });
+
+        // Tlačítko Reset pro vymazání oblíbených
+        resetBtn.addEventListener('click', () => {
+            oblibene = [];
+            localStorage.removeItem('oblibeneFotky');
+            aktualizujStav();
+        });
+
+        // Spustíme při načtení stránky
+        aktualizujStav();
+    </script>
 
 </body>
 
